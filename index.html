@@ -1021,6 +1021,80 @@ h1{font-weight:300;letter-spacing:-.035em}
 /* A reminder on screen pushes the page down by its own height, instead of sitting over the title and the tabs. */
 #top{padding-top:calc(14px + env(safe-area-inset-top) + var(--bnh,0px));transition:padding-top .3s var(--glide)}
 @media(min-width:980px){#top{padding-top:calc(20px + var(--bnh,0px))}main{padding-top:calc(8px + var(--bnh,0px))}}
+
+/* ===========================================================================
+   FOLDERS, READ AGAIN. The name is the point of the card, so it is big, heavy and
+   whole: nothing crops it and nothing sits on top of it. The cards no longer
+   overlap; they stand apart with air between them and a frosted band under each
+   name, so the words hold on any photograph.
+   =========================================================================== */
+.folders{display:flex;flex-direction:column;gap:14px;margin:0 0 22px;overflow:visible}
+.folders>*,.folders>*:first-child{margin-top:0}
+.folder{min-height:230px;border-radius:28px;box-shadow:0 26px 60px -30px #000,0 2px 0 #ffffff12 inset}
+.folder.sm,.folder.tall,.folder.wide{min-height:230px}
+/* A frosted band along the foot of the card. The name sits on it, never on bare photograph. */
+.folder .fveil{background:linear-gradient(180deg,#00000038 0%,#0000 30%,#00000059 68%,#000000a6 100%)}
+.folder::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;z-index:0;border-radius:0 0 inherit inherit;
+  backdrop-filter:blur(16px) saturate(130%);-webkit-backdrop-filter:blur(16px) saturate(130%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 62%);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 62%)}
+.folder .ftitle{position:absolute;left:20px;right:20px;bottom:18px;
+  font:800 clamp(2.7rem,12.5vw,4rem)/.96 var(--sans);letter-spacing:-.04em;
+  color:#fff;text-shadow:0 2px 10px #00000080;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.folder.f2 .ftitle{font-size:clamp(2.1rem,9vw,3.1rem);white-space:normal;line-height:.98}
+.folder.f3 .ftitle{font-size:clamp(1.8rem,7.4vw,2.6rem);white-space:normal;line-height:1}
+.folder.sm .ftitle{font-size:clamp(2.2rem,9.5vw,3.2rem)}
+.folder.sm.f2 .ftitle{font-size:clamp(1.9rem,8vw,2.7rem)}
+.folder.sm.f3 .ftitle{font-size:clamp(1.5rem,6vw,2.1rem)}
+.folder .fsub{left:20px;right:76px;top:18px;font:500 .82rem/1.35 var(--sans);color:#fffffff0;text-shadow:0 1px 6px #0009}
+.folder .fpill~.fsub{top:64px}
+@media(min-width:900px){
+  .folders{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .folder{min-height:252px}
+  .folder .ftitle{font-size:clamp(2.4rem,3.6vw,3.3rem)}
+  .folder.f2 .ftitle{font-size:clamp(2.1rem,3vw,2.9rem)}
+  .folder.f3 .ftitle{font-size:clamp(1.7rem,2.3vw,2.3rem)}
+}
+
+/* ===========================================================================
+   AIR. One spacing scale, used everywhere, so the app breathes the same way on
+   every screen. Four steps and nothing in between: anything that needs a fifth
+   is usually a sign the layout is wrong.
+   =========================================================================== */
+:root{--sp1:8px;--sp2:14px;--sp3:20px;--sp4:30px}
+main{gap:var(--sp3);padding-left:var(--sp2);padding-right:var(--sp2)}
+.card{padding:var(--sp3)}
+.card .head,.card header{margin-bottom:var(--sp1)}
+.glance{gap:var(--sp2)}
+.gt{padding:var(--sp2) var(--sp2) 13px}
+.page{padding:var(--sp2) 4px var(--sp1)}
+.btns,.acts{gap:var(--sp1)}
+.seg{margin-bottom:var(--sp2)}
+@media(min-width:900px){
+  main{gap:var(--sp4);padding-left:var(--sp4);padding-right:var(--sp4)}
+  .card{padding:var(--sp4)}
+  .glance{gap:var(--sp3)}
+}
+
+/* ===========================================================================
+   FROST. Everything you read sits on a pane of frosted glass that floats over the
+   photograph: a real blur, a light edge along the top where the light would catch,
+   and a long soft shadow under it. The mindfulness screens keep their solid
+   gradients, so they are left out of this.
+   =========================================================================== */
+.card,.gt,.quickw a,.brief,.lowline,.seg,.chip,.hub,#nav .bar3,#banner>div,#sheet,.toast,.dcard{
+  backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%)}
+.card,.brief,.lowline{background:color-mix(in srgb,var(--card) 62%,transparent);
+  border:1px solid var(--edge-1);box-shadow:0 24px 60px -34px #000000d9,0 1px 0 #ffffff14 inset}
+.gt{background:color-mix(in srgb,var(--card) 56%,transparent)}
+.quickw a{background:#ffffff0d}
+#nav .bar3,.hub{background:#0b0d10a8}
+.card:hover{border-color:var(--edge-2)}
+/* A sheet is the nearest thing to the front, so it is the brightest glass of all. */
+#sheet{background:color-mix(in srgb,var(--card) 76%,transparent);box-shadow:0 40px 100px -40px #000}
+/* On the mindfulness screens nothing is frosted: their gradients are the design. */
+main[data-screen=breathe] .card,main[data-screen=practice] .card,main[data-screen=affirm] .card,
+main[data-screen=daily] .card,main[data-screen=play] .card,main[data-screen=chakras] .card{backdrop-filter:none;-webkit-backdrop-filter:none}
 </style>
 </head>
 <body>
