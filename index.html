@@ -1347,6 +1347,16 @@ body{overflow-x:clip}
 #sheet .grab{cursor:grab;padding:0;height:5px}
 #sheet .grab:active{cursor:grabbing}
 #sheet header{touch-action:none}
+
+/* What is chosen is said with a silver rim and a lift, never a flat white outline. */
+.lookpicks [aria-pressed=true],.modb[aria-pressed=true],.modb:has(input:checked),.picks [aria-pressed=true]{
+  border-color:transparent;position:relative;box-shadow:0 10px 26px -14px #000c}
+.lookpicks [aria-pressed=true]::after,.modb[aria-pressed=true]::after,.picks [aria-pressed=true]::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--lite) 92%,transparent),color-mix(in srgb,var(--mist) 30%,transparent) 55%,color-mix(in srgb,var(--lite) 60%,transparent));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+:root[data-look=glow] .picks [aria-pressed=true]{background:#ffffff1f;color:var(--lite);border-color:transparent}
 </style>
 </head>
 <body>
