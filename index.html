@@ -1452,8 +1452,8 @@ button,a.card,.folder,.gt{transition:transform var(--t-press) var(--ease),border
   padding:var(--m) var(--l);border-radius:var(--r-lg);min-height:64px;background:var(--solid);color:var(--ink);border:0;width:100%}
 .jdoor b{font:500 1.05rem/1.2 var(--sans);letter-spacing:-.01em;grid-column:1}
 .jdoor small{font-size:.8rem;color:var(--mute);grid-column:1}
-.jdoor .i{grid-row:1/3;grid-column:2;width:20px;height:20px;color:var(--amber);opacity:.8}
-.jdoor.big{min-height:104px;background:linear-gradient(150deg,#ff9b6629,#ff7e8814 46%,#171A20 78%)}
+.jdoor .i{grid-row:1/3;grid-column:2;width:20px;height:20px;color:var(--acc);opacity:.8}
+.jdoor.big{min-height:104px}
 .jdoor.big b{font:600 1.5rem/1.15 var(--sans)}
 .jdoor.big .i{width:26px;height:26px;opacity:1}
 .jdoor:active{transform:scale(.99)}
@@ -2331,6 +2331,105 @@ button, a.card, .folder, .gt, .row, .chip {
   background: linear-gradient(color-mix(in srgb, var(--bg) 88%, transparent), color-mix(in srgb, var(--bg) 0%, transparent));
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
 }
+
+/* --- 18. WHAT WAS STILL CARRYING ITS OWN COLOUR -------------------------- */
+/* A photograph used as a panel inside a card is an image, not a colour field:
+   held back to the same strength as the one behind the page, so a card never
+   becomes a block of blue or orange. */
+.card .ph, .card .sky, .card [class*="sc-"], .teach .ph, .myth .ph, .band .ph {
+  opacity: .34; filter: saturate(.5) brightness(.66);
+}
+:root[data-look=dawn] .card .ph, :root[data-look=dawn] .card [class*="sc-"] {
+  opacity: .22; filter: saturate(.45) brightness(1.12);
+}
+/* The one line to try, inside a teaching: the accent at a whisper, not a panel. */
+.teach .try, .myth .try, .card .tryline, .card .spark1 {
+  background: color-mix(in srgb, var(--acc) 10%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--acc) 22%, transparent) !important;
+  border-radius: var(--r); color: var(--ink);
+}
+.jdoor { background: var(--card); border: 1px solid var(--edge); border-radius: var(--r-xl); padding: var(--l); }
+.jdoor.big b { font-size: 1.32rem; font-weight: 550; }
+
+/* Every decorative photograph layer, wherever it sits. These carry scenery
+   behind a card's words; at full strength they read as blocks of colour. */
+.ph { opacity: .3 !important; filter: saturate(.5) brightness(.6) !important; }
+.daily .ph, .banner2 .ph { opacity: .46 !important; filter: saturate(.62) brightness(.72) !important; }
+:root[data-look=dawn] .ph { opacity: .2 !important; filter: saturate(.45) brightness(1.14) !important; }
+.ex.teach.big .tip, .ex.sayit .tip, .card .tip {
+  background: color-mix(in srgb, var(--acc) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--acc) 22%, transparent);
+  border-radius: var(--r); color: var(--ink);
+}
+
+/* --- 19. SWITCHES AND TONE CHIPS ----------------------------------------- */
+/* A switch that is off should look off: a grey knob on a grey track. Only when
+   it is on does it take the accent. */
+.sw input, .tog input {
+  width: 48px; height: 28px; background: var(--track); border: 1px solid var(--edge);
+}
+.sw input::after, .tog input::after {
+  width: 20px; height: 20px; top: 3px; left: 3px; background: var(--mute);
+}
+.sw input:checked, .tog input:checked { background: var(--acc); border-color: var(--acc); }
+.sw input:checked::after, .tog input:checked::after { left: 23px; background: var(--on); }
+
+/* The four kinds of good thing. They were four colours; they are four words. */
+.kinds label span, .kinds .k1 span, .kinds .k2 span, .kinds .k3 span, .kinds .k4 span {
+  background: var(--track); border: 1px solid var(--edge); color: var(--dim);
+  border-radius: 999px; min-height: 40px; padding: 8px 14px; font-weight: 500;
+}
+.kinds input:checked + span {
+  background: var(--up); color: var(--ink);
+  border-color: color-mix(in srgb, var(--acc) 40%, transparent);
+}
+.kinds input:checked + span .i { color: var(--acc); }
+.k1 i, .k2 i, .k3 i, .k4 i, .smilelist .k1 i, .smilelist .k2 i, .smilelist .k3 i, .smilelist .k4 i {
+  background: var(--acc) !important;
+}
+
+/* --- 20. THE WAY IN ------------------------------------------------------ */
+/* The first two minutes. The button to go on is always there at the foot,
+   on its own ground, so nothing scrolls underneath it half-hidden. */
+dialog.start { background: var(--bg); }
+dialog.start .mid { padding-inline: var(--pad); }
+dialog.start footer {
+  position: sticky; bottom: 0; margin: var(--l) calc(var(--pad) * -1) 0;
+  padding: var(--m) var(--pad) calc(var(--m) + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--bg) 38%);
+  display: flex; gap: var(--s);
+}
+dialog.start footer .btn { flex: 1; }
+dialog.start h1, dialog.start h2 { font-size: clamp(1.6rem, 6.5vw, 1.95rem); font-weight: 500; letter-spacing: -.028em; }
+dialog.start p { color: var(--dim); max-width: 42ch; }
+dialog.start .dots i, dialog.start .pips i { background: var(--lite); }
+dialog.start .dots i.on, dialog.start .pips i.on { background: var(--acc); }
+
+/* --- 21. THE 3x3 YEAR ---------------------------------------------------- */
+/* Eight questions around one goal. The cells have to hold a question each, so
+   they are given the height to do it rather than cutting the words off. */
+.g9 { gap: var(--s); }
+.cell {
+  min-height: 150px; padding: var(--m) 14px; border-radius: var(--r-lg);
+  background: var(--card); border: 1px solid var(--edge); border-top-color: var(--edge);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  align-content: start; gap: 6px;
+}
+.cell b { font-size: .88rem; line-height: 1.3; font-weight: 500; }
+.cell small, .cell .q { font-size: .78rem; line-height: 1.35; color: var(--dim); }
+.cell .i { width: 18px; height: 18px; }
+.cell.mid, .cell.one { background: var(--acc); color: var(--on); border-color: transparent; }
+.cell.mid b, .cell.one b, .cell.mid small, .cell.one small { color: var(--on); }
+@media (max-width: 400px) { .cell { min-height: 166px; padding: 14px 12px; } .cell b { font-size: .84rem; } }
+@media (min-width: 700px) { .cell { min-height: 168px; padding: var(--l); } .cell b { font-size: 1rem; } }
+
+/* The four ways in keep their shape but not their four colours. */
+.way .i, .ways .i { color: var(--acc); }
+
+/* Moving to a page puts the cursor on its heading so a screen reader starts
+   there. That is not a click, so it should not draw a box around the title. */
+h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible,
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: none; }
 </style>
 </head>
 <body>
